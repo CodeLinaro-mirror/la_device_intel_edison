@@ -63,5 +63,7 @@ BRILLO_VENDOR_PARTITIONS := \
     $(vendor_partition_directory)/uboot_firmware:u-boot-edison.bin \
     $(vendor_partition_directory)/uboot_firmware:gpt.bin
 
+DEVICE_PACKAGES += peripheral_io.$(TARGET_DEVICE)
+
 # Must defined at the end of the file
 $(call add_device_packages)
