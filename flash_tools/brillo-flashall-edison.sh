@@ -41,5 +41,5 @@ fastboot flash gpt     "${VENDOR}"/gpt.bin \
 	flash boot_b   "${OS}"/boot.img \
 	flash system_b "${OS}"/system.img \
 	flash userdata "${OS}"/userdata.img \
-	oem set_active 0 "$@"
-
+	set_active _a \
+	"$@"
