@@ -25,4 +25,4 @@ fastboot flash system_a system.img
 fastboot flash boot_b   boot.img
 fastboot flash system_b system.img
 fastboot flash userdata userdata.img
-fastboot oem set_active 0
+fastboot set_active _a

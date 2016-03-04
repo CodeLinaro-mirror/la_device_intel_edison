@@ -97,7 +97,7 @@
                 "description": "Setting slot 0 active",
                 "timeout": 1200000,
                 "tool": "fastboot",
-                "args": "oem set_active 0"
+                "args": "set_active _a"
             },
             {
                 "restrict": ["full", "os", "update"],
