@@ -3,8 +3,6 @@
 # Only execute this script on a Brillo provisioned Edison.
 # See your Brillo-Edison online information for initial provisioning and recovery.
 
-set -e
-
 function dir_with_file() {
     local file=${1}; shift
     local dir;
@@ -33,6 +31,16 @@ VENDOR=$(dir_with_file u-boot-edison.bin \
     "${ANDROID_PROVISION_VENDOR_PARTITIONS}" \
     "${LOCAL_DIR}" \
     "${ANDROID_BUILD_TOP}/vendor/bsp/intel/edison/uboot_firmware")
+
+#
+# Due to possible changes in the u-boot version, we might have some issues flashing gpt.bin.
+# If we do have a failure, we must first re-flash u-boot and reboot to the new u-boot.
+fastboot flash gpt "${VENDOR}"/gpt.bin "$@"
+if [ $? -ne 0 ]; then
+    fastboot flash u-boot "${VENDOR}"/u-boot-edison.bin \
+             reboot bootloader \
+             "$@"
+fi
 
 fastboot flash gpt     "${VENDOR}"/gpt.bin \
 	flash u-boot   "${VENDOR}"/u-boot-edison.bin \
