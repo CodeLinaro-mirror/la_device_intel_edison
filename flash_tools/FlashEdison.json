@@ -86,7 +86,7 @@
                 "retry": 2,
                 "mandatory": true,
                 "description": "Flashing data",
-                "timeout": 60000,
+                "timeout": 120000,
                 "tool": "fastboot",
                 "args": "flash userdata ${userdata_file}"
             },
