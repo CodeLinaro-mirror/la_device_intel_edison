@@ -37,7 +37,7 @@
                 "args": "flash gpt ${gpt_file}"
             },
             {
-                "restrict": ["full", "os", "non_os"],
+                "restrict": ["full", "os"],
                 "retry": 2,
                 "mandatory": true,
                 "description": "Flashing u-boot",
