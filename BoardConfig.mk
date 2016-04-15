@@ -27,8 +27,6 @@ $(call add_peripheral, intel, light/mraa)
 $(call add_peripheral, intel, audio/generic/usb)
 # Add sensor support
 $(call add_peripheral, intel, sensors/mraa)
-# Add HW Keystore support
-$(call add_peripheral, intel, keystore/chaabi/src)
 
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 268435456
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 536870912
