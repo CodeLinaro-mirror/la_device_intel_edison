@@ -175,7 +175,7 @@
             "gpt_file": {
                 "type": "file",
                 "description": "Partition Table",
-                "value": "gpt.bin",
+                "value": "partition-table.img",
                 "name": "Partition Table"
             }
         },
