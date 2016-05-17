@@ -108,7 +108,6 @@ std::map<std::string, EdisonPin> board_pins = {
 };
 
 static int pin_mux(const char* pin, const char* source) {
-  LOG(INFO) << "pin_mux1 " << pin << " ";
   std::string pin_name(pin);
 
   // If source is NULL, PIO is requesting GPIO.
@@ -158,7 +157,6 @@ static int pin_mux(const char* pin, const char* source) {
 
   // Configure SPI2
   if (s == "SPI") {
-    LOG(INFO) << "SPI PIN " << pin_name;
     if (pin_name == "IO10") {
       set_pin_direction(226, "in");
       set_mode(111, 1);
@@ -197,7 +195,6 @@ static int pin_mux(const char* pin, const char* source) {
 
   // Configure I2C
   if (s == "I2C") {
-    LOG(INFO) << "PIO HAL I2C pin " << pin_name;
     if (pin_name == "IO18") {
       set_pin_direction(212, "in");
       set_pin_direction(14, "in");
@@ -220,7 +217,6 @@ static int pin_mux(const char* pin, const char* source) {
   }
 
   if (s == "UART") {
-    LOG(INFO) << "PIO HAL UART pin" << pin_name;
 
     if (pin_name == "IO0") {
       set_pin_direction(248, "out");
@@ -239,8 +235,7 @@ static int pin_mux(const char* pin, const char* source) {
   return false;
 }
 
-static int pin_mux_directon(const char* pin, int dir) {
-  LOG(INFO) << "pin_mux_directon1 " << pin << " " << dir;
+static int pin_mux_direction(const char* pin, int dir) {
   std::string pin_name(pin);
 
   if (!board_pins.count(pin_name)) {
@@ -254,12 +249,12 @@ static int pin_mux_directon(const char* pin, int dir) {
 
 static int register_device(const peripheral_io_module_t* dev,
                            const peripheral_registration_cb_t* callbacks) {
-  LOG(INFO) << "register_device";
+  LOG(INFO) << "Registering Edison's PIO HAL";
   (void)dev;
   // Set up pin muxing and register GPIO pins.
   for (auto& pin : board_pins) {
     callbacks->register_pin(pin.first.c_str(), true,
-                            {pin_mux, pin_mux_directon});
+                            {pin_mux, pin_mux_direction});
     callbacks->register_gpio_sysfs(pin.first.c_str(), pin.second.index);
     callbacks->set_gpio_pin_mux(pin.first.c_str(), pin.first.c_str());
     set_pin_direction(pin.second.output_buffer, "low");
