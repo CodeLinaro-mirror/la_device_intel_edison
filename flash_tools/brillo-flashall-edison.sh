@@ -33,16 +33,16 @@ VENDOR=$(dir_with_file u-boot-edison.bin \
     "${ANDROID_BUILD_TOP}/vendor/bsp/intel/edison/uboot_firmware")
 
 #
-# Due to possible changes in the u-boot version, we might have some issues flashing gpt.bin.
+# Due to possible changes in the u-boot version, we might have some issues flashing gpt.
 # If we do have a failure, we must first re-flash u-boot and reboot to the new u-boot.
-fastboot flash gpt "${VENDOR}"/gpt.bin "$@"
+fastboot flash gpt "${OS}"/partition-table.img "$@"
 if [ $? -ne 0 ]; then
     fastboot flash u-boot "${VENDOR}"/u-boot-edison.bin \
              reboot bootloader \
              "$@"
 fi
 
-fastboot flash gpt     "${VENDOR}"/gpt.bin \
+fastboot flash gpt     "${OS}"/partition-table.img \
 	flash u-boot   "${VENDOR}"/u-boot-edison.bin \
 	flash boot_a   "${OS}"/boot.img \
 	flash system_a "${OS}"/system.img \

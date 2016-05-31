@@ -1,0 +1,22 @@
+{
+	"settings": {
+		"disk_size": "3.64 GiB"
+	},
+	"partitions": [
+	{
+		"label": "u-boot",
+		"size": "4980 KiB",
+		"type_guid": "linux_fs",
+		"position": 1
+	},
+	{
+		"label": "security",
+		"size": "3 MiB",
+		"position": 2
+	},
+	{
+		"label": "sfitables",
+		"size": "1 MiB"
+	}
+	]
+}

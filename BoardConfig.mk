@@ -32,7 +32,7 @@ $(call add_peripheral, intel, keystore/chaabi/src)
 # Bootctrl HAL
 $(call add_peripheral, intel, bootctrl)
 
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 268435456
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 536870912
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 536870912
 BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
 BOARD_U_BOOT_ENV_SIZE := 0x10000
@@ -62,10 +62,11 @@ WIFI_DRIVER_FW_PATH_P2P      := "/vendor/firmware/bcm43340/fw_bcmdhd_p2p.bin"
 BOARD_SEPOLICY_DIRS += \
     device/intel/edison/sepolicy
 
+BOARD_BPT_INPUT_FILES += device/intel/edison/device-partitions.bpt
+
 vendor_partition_directory := vendor/bsp/intel/edison
 BRILLO_VENDOR_PARTITIONS := \
-    $(vendor_partition_directory)/uboot_firmware:u-boot-edison.bin \
-    $(vendor_partition_directory)/uboot_firmware:gpt.bin
+    $(vendor_partition_directory)/uboot_firmware:u-boot-edison.bin
 
 DEVICE_PACKAGES += peripheral_io.$(TARGET_DEVICE)
 
