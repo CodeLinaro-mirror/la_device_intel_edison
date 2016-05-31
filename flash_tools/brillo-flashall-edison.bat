@@ -18,7 +18,7 @@ PATH=%PATH%;"%SYSTEMROOT%\System32"
 :: Only execute this script on a Brillo provisioned Edison.
 :: See your Brillo-Edison online information for initial provisioning and recovery.
 
-fastboot flash gpt      gpt.bin
+fastboot flash gpt      partition-table.img
 fastboot flash u-boot   u-boot-edison.bin
 fastboot flash boot_a   boot.img
 fastboot flash system_a system.img
