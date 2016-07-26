@@ -21,12 +21,8 @@ $(call set_soc, intel, edison)
 $(call add_peripheral, intel, wifi/bcm43340)
 # Add bt controller
 $(call add_peripheral, intel, bluetooth/bcm43340)
-# Add lights HAL
-$(call add_peripheral, intel, light/mraa)
 # Add audio support
 $(call add_peripheral, intel, audio/generic/usb)
-# Add sensor support
-$(call add_peripheral, intel, sensors/mraa)
 # Add HW Keystore support
 $(call add_peripheral, intel, keystore/chaabi/src)
 # Bootctrl HAL
@@ -36,16 +32,6 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE := 536870912
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 536870912
 BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
 BOARD_U_BOOT_ENV_SIZE := 0x10000
-
-# Specific sensors to be built into the sensors HAL
-PLATFORM_SENSOR_LIST += GroveLight
-PLATFORM_SENSOR_LIST += GroveTemperature
-PLATFORM_SENSOR_LIST += MMA7660Accelerometer
-PLATFORM_SENSOR_LIST += MPU9150Accelerometer
-PLATFORM_SENSOR_LIST += LSM303dAccelerometer
-PLATFORM_SENSOR_LIST += LSM303dOrientation
-PLATFORM_SENSOR_LIST += LSM9DS0Accelerometer
-PLATFORM_SENSOR_LIST += ProximityGPIO
 
 PRODUCT_COPY_FILES += \
     device/intel/edison/flash_tools/brillo-flashall-edison.sh:provision-device \
